@@ -1,0 +1,15 @@
+name: DuckDNS Update
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'  # cada 5 minutos
+  workflow_dispatch:
+
+jobs:
+  update-ip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update DuckDNS
+        run: |
+          curl "https://www.duckdns.org/update?domains=n8n-elcifras.duckdns.org&token=ef0a2c44-4154-4031-be6b-0ad797bb5ab7
+&ip="
